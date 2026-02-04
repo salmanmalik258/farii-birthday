@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Fariii ❤️</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --accent: #590d22;
+            --bg: #fff0f3;
+            --text: #a4133c;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23ff4d6d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- UTILITIES --- */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeInUp 1s ease forwards; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, var(--bg) 0%, #ffccd5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s, background 0.3s;
+            animation: heartbeat 2s infinite;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Floating Background Elements */
+        .bg-element {
+            position: absolute;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        /* --- GALLERY SECTION --- */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2.section-title {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 300px;
+            width: 100%;
+            transition: transform 0.3s;
+            opacity: 0; /* JS will trigger fade in */
+        }
+
+        .photo-card:hover {
+            transform: rotate(-3deg) scale(1.05);
+            z-index: 10;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 10px;
+            height: 300px; /* Fixed height for uniformity */
+            object-fit: cover;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* --- LOVE MESSAGE --- */
+        .message-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .typewriter-container {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 150px;
+            font-style: italic;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .memory-card {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .memory-card.left { left: 0; text-align: right; }
+        .memory-card.right { left: 50%; text-align: left; }
+
+        .visible { opacity: 1; transform: translateY(0); }
+
+        .content {
+            padding: 20px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .content h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.8rem;}
+
+        /* --- SURPRISE GIFT SECTION --- */
+        .surprise-section {
+            background: linear-gradient(to bottom, var(--bg), #ffe5ec);
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            cursor: pointer;
+            transition: 0.5s;
+            margin-top: 50px;
+        }
+
+        /* Lid */
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 170px;
+            height: 40px;
+            background: var(--accent);
+            top: -40px;
+            left: -10px;
+            transition: 0.5s;
+            transform-origin: bottom left;
+        }
+
+        /* Ribbon */
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: var(--secondary);
+            left: 60px;
+        }
+
+        .gift-box.open {
+            transform: translateY(100px);
+        }
+
+        .gift-box.open::before {
+            transform: rotate(-120deg);
+        }
+
+        .surprise-msg {
+            opacity: 0;
+            transform: scale(0);
+            transition: 0.5s;
+            text-align: center;
+            margin-top: -100px; /* Overlap box initially */
+            z-index: -1;
+        }
+
+        .gift-box.open + .surprise-msg {
+            opacity: 1;
+            transform: scale(1);
+            margin-top: -300px; /* Move up */
+            z-index: 10;
+        }
+
+        .surprise-msg h2 { font-size: 3rem; color: var(--primary); }
+        .surprise-msg p { font-size: 1.5rem; }
+
+        /* --- FINAL SECTION --- */
+        .final-section {
+            padding: 100px 20px;
+            background: var(--white);
+        }
+
+        .big-heart {
+            font-size: 100px;
+            color: red;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media screen and (max-width: 600px) {
+            .hero h1 { font-size: 3rem; }
+            .timeline::after { left: 31px; }
+            .memory-card { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .memory-card.left, .memory-card.right { left: 0; text-align: left; }
+            .right { left: 0%; }
+            .photo-card { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player (Hidden) -->
+    <!-- REPLACE 'music.mp3' with your file or a URL -->
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- 1. LANDING SECTION -->
+    <div class="hero">
+        <div class="bg-element" style="top: 10%; left: 10%; font-size: 3rem;">❤️</div>
+        <div class="bg-element" style="top: 20%; right: 15%; font-size: 4rem;">🎈</div>
+        <div class="bg-element" style="bottom: 15%; left: 20%; font-size: 2rem;">✨</div>
+        <div class="bg-element" style="bottom: 10%; right: 10%; font-size: 3rem;">💖</div>
+
+        <h1 class="fade-in">Happy Birthday Farii My Love ❤️</h1>
+        <p class="fade-in" style="animation-delay: 0.5s;">This website is specially made for you</p>
+        <button class="btn fade-in" style="animation-delay: 1s;" onclick="startExperience()">Click to Start 🎁</button>
+    </div>
+
+    <!-- MAIN CONTENT (Hidden initially) -->
+    <div id="main-content" class="hidden">
+
+        <!-- 2. PHOTO GALLERY -->
+        <section id="gallery">
+            <h2 class="section-title">Us Together 📸</h2>
+            <div class="gallery-container">
+                <!-- Replace src with your image paths -->
+                <div class="photo-card">
+                    <img src="pic4.jpeg" alt="Photo 1">
+                    <div class="caption">cute moment</div>
+                </div>
+                <div class="photo-card">
+                    <img src="pic2.jpeg" alt="Photo 2">
+                    <div class="caption">us Together</div>
+                </div>
+                <div class="photo-card">
+                    <img src="pic3.jpeg" alt="Photo 3">
+                    <div class="caption">Just farii and salman</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LOVE MESSAGE -->
+        <section class="message-section">
+            <h2 class="section-title">A Letter to You 💌</h2>
+            <div class="typewriter-container" id="typewriter-text"></div>
+        </section>
+
+        <!-- 4. MEMORIES TIMELINE -->
+        <section id="memories">
+            <h2 class="section-title">Our Journey 🛤️</h2>
+            <div class="timeline">
+                <div class="memory-card left">
+                    <div class="content">
+                        <h3>First Meeting in Eporium</h3>
+                        <p>The day my life changed forever. I was nervous, but your smile made everything okay.</p>
+                    </div>
+                </div>
+                <div class="memory-card right">
+                    <div class="content">
+                        <h3>MY LOVE</h3>
+                        <p>Just farii,puchu,madam ji,meri poopo loloo😂</p>
+                    </div>
+                </div>
+                <div class="memory-card left">
+                    <div class="content">
+                        <h3>Best Birthday</h3>
+                        <p>Remember that crazy trip? One of my favorite memories with you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SURPRISE SECTION -->
+        <section class="surprise-section">
+            <h2 class="section-title" style="margin-bottom: 10px;">One Last Surprise...</h2>
+            <p>Click the box!</p>
+            
+            <div class="gift-box" onclick="openGift()"></div>
+            
+            <div class="surprise-msg">
+                <h2>You are my everything! 🌹</h2>
+                <p>Happy Birthday Farii ❤️, beautiful! I love you so much.</p>
+            </div>
+        </section>
+
+        <!-- 6. FINAL LOVE SECTION -->
+        <section class="final-section">
+            <div class="big-heart">❤️</div>
+            <h2 class="section-title">Forever Yours 💍</h2>
+            <p style="font-size: 1.2rem;">I love you more than words can explain farii.</p>
+            <br>
+            <button class="btn" onclick="alert('I Love You Too! ❤️')">Love You Too</button>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ by salman</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- MUSIC & START ---
+        function startExperience() {
+            // Play Music
+            const music = document.getElementById('bg-music');
+            music.volume = 0.5;
+            music.play().catch(error => console.log("Audio play failed, user interaction needed first."));
+            
+            // Scroll to content
+            document.getElementById('main-content').classList.remove('hidden');
+            
+            // Trigger Confetti
+            startConfetti();
+            
+            // Scroll down slightly
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+
+            // Start animations
+            observer.observe(document.querySelector('.gallery-container'));
+            typeWriter();
+        }
+
+        // --- TYPEWRITER EFFECT ---
+        const text = "From the first day you came into my life, everything became beautiful. You are my happiness, my peace, and my greatest love. Wishing you the happiest birthday, my angel. ❤️";
+        const typeContainer = document.getElementById('typewriter-text');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                typeContainer.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        // --- SCROLL ANIMATIONS (INTERSECTION OBSERVER) ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate gallery photos individually
+                    if(entry.target.classList.contains('gallery-container')){
+                        const photos = document.querySelectorAll('.photo-card');
+                        photos.forEach((photo, index) => {
+                            setTimeout(() => {
+                                photo.style.opacity = '1';
+                                photo.style.transform = 'translateY(0)';
+                            }, index * 300);
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        // Observe Timeline Cards
+        document.querySelectorAll('.memory-card').forEach(card => {
+            observer.observe(card);
+        });
+        observer.observe(document.querySelector('.gallery-container'));
+
+        // --- GIFT BOX ---
+        function openGift() {
+            const giftBox = document.querySelector('.gift-box');
+            giftBox.classList.toggle('open');
+            
+            // More confetti on open
+            if(giftBox.classList.contains('open')) {
+                startConfetti();
+            }
+        }
+
+        // --- CONFETTI LOGIC ---
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confetti = [];
+        const colors = ['#ff4d6d', '#ff8fa3', '#fff0f3', '#ffd700', '#ffffff'];
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 10 + 5,
+                    speed: Math.random() * 5 + 2,
+                    angle: Math.random() * 360
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach((p, index) => {
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                p.y += p.speed;
+                p.x += Math.sin(p.angle * Math.PI / 180);
+                
+                if (p.y > canvas.height) confetti.splice(index, 1);
+            });
+            if (confetti.length > 0) requestAnimationFrame(drawConfetti);
+        }
+
+        function startConfetti() {
+            createConfetti();
+            drawConfetti();
+        }
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
